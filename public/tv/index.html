@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="tv.css">
+</head>
+<body>
+  <!-- Ambient Background Canvas / Glows -->
+  <div class="ambient-glow bg-glow-1"></div>
+  <div class="ambient-glow bg-glow-2"></div>
+
+  <div class="tv-dashboard">
+    <!-- Header with logo and clock -->
+    <header class="tv-header">
+      <div class="event-branding">
+        <h1 id="event-title">EVENT CHECK-IN</h1>
+        <p class="subtitle">Live Attendance Feed</p>
+      </div>
+      <div class="time-widget">
+        <div id="digital-clock">00:00:00</div>
+        <div id="date-label">Monday, July 6</div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="tv-main">
+      <!-- Left side: Stats & Instructions -->
+      <section class="tv-sidebar">
+        <div class="stats-card glass">
+          <div class="stat-item">
+            <span class="stat-label">TOTAL CHECKED IN</span>
+            <span id="stat-count" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="instruction-card glass">
+          <h3>Entry Scanning</h3>
+          <p>Please present your ticket QR code to the scanner device upon arrival.</p>
+          <div class="instruction-graphic">
+            <div class="graphic-phone">📱</div>
+            <div class="graphic-arrow">➡️</div>
+            <div class="graphic-scanner">📷</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right side: Recent Feed -->
+      <section class="tv-feed-section glass">
+        <h2>Recent Arrivals</h2>
+        <div id="recent-arrivals-feed" class="feed-list">
+          <div class="feed-empty-state">Waiting for check-ins...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Realtime Fullscreen Welcome Modal Overlay -->
+  <div id="welcome-modal" class="welcome-overlay hidden">
+    <div class="welcome-card-wrapper">
+      <div class="welcome-card">
+        <div class="welcome-badge">CHECKED IN ✅</div>
+        <h1 id="welcome-team">🎉 Welcome Team Codex!</h1>
+        <div class="welcome-footer">Enjoy the event!</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tv.js"></script>
+</body>
+</html>

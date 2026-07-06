@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pretix Check-in Scanner</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- html5-qrcode library for camera scanning -->
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <link rel="stylesheet" href="scanner.css">
+</head>
+<body>
+  <div class="scanner-container">
+    <header class="scanner-header">
+      <div class="logo">Pretix Check-in</div>
+      <div class="status-indicator">
+        <span class="dot connected"></span>
+        <span class="status-text">Ready</span>
+      </div>
+    </header>
+
+    <main class="scanner-main">
+      <!-- Camera Reader Container -->
+      <div class="scanner-card">
+        <div class="card-header">
+          <h3>Scan Ticket QR Code</h3>
+          <p>Align the QR code within the frame to scan</p>
+        </div>
+        <div id="reader" class="qrcode-reader-element"></div>
+        <div class="scanner-actions">
+          <button id="toggle-camera-btn" class="btn btn-secondary">Toggle Camera</button>
+        </div>
+      </div>
+
+      <!-- Manual Input Fallback -->
+      <div class="manual-card">
+        <div class="card-header">
+          <h3>Manual Entry</h3>
+        </div>
+        <form id="manual-form" class="manual-form">
+          <input type="text" id="ticket-secret" placeholder="Enter ticket secret (e.g. ABCDE)" autocomplete="off" required>
+          <button type="submit" class="btn btn-primary">Validate</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Fullscreen Alert Overlay -->
+  <div id="alert-overlay" class="alert-overlay hidden">
+    <div class="alert-content">
+      <div class="alert-icon-container">
+        <!-- SVG Icons will be inserted dynamically -->
+        <div id="alert-icon"></div>
+      </div>
+      <h1 id="alert-title">Check-in Successful</h1>
+      <p id="alert-subtitle">Rahul</p>
+      <p id="alert-extra">Team Codex</p>
+      <button id="alert-dismiss" class="btn btn-overlay-dismiss">Tap to dismiss</button>
+    </div>
+  </div>
+
+  <script src="scanner.js"></script>
+</body>
+</html>

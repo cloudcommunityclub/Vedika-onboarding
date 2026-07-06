@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizer Control Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="organizer.css">
+</head>
+<body>
+  <div class="admin-dashboard">
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="brand">
+        <h2>Pretix Organizer Control</h2>
+        <span class="badge">Live Portal</span>
+      </div>
+      <div class="system-status">
+        <span class="status-dot connected"></span>
+        <span id="status-label">Connecting WebSocket...</span>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="admin-main">
+      <!-- Left Column: Settings and Testing -->
+      <section class="admin-left-col">
+        <!-- Pretix API Configuration Card -->
+        <div class="admin-card">
+          <div class="card-header">
+            <h3>Pretix API Credentials</h3>
+            <p>Update live credentials. Saved to backend environment variables.</p>
+          </div>
+          <form id="config-form" class="admin-form">
+            <div class="form-group">
+              <label for="config-url">Pretix API URL</label>
+              <input type="url" id="config-url" placeholder="https://pretix.eu" required>
+            </div>
+            <div class="form-group">
+              <label for="config-token">Organizer API Token</label>
+              <input type="password" id="config-token" placeholder="Enter new API Token (masked on load)" autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label for="config-org">Organizer Slug</label>
+              <input type="text" id="config-org" placeholder="my-organizer-slug" required>
+            </div>
+            <div class="form-group">
+              <label for="config-list">Check-in List ID (Numeric)</label>
+              <input type="number" id="config-list" placeholder="12345" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+        </div>
+
+        <!-- Simulation Testing Card -->
+        <div class="admin-card">
+          <div class="card-header">
+            <h3>Simulator Sandbox</h3>
+            <p>Generate test scans to verify TV animations and alerts without modifying live Pretix data.</p>
+          </div>
+          <form id="simulator-form" class="admin-form">
+            <div class="form-group">
+              <label for="sim-status">Outcome Status</label>
+              <select id="sim-status">
+                <option value="ok">Success (Checked In)</option>
+                <option value="already_redeemed">Already Redeemed</option>
+                <option value="invalid">Invalid Ticket</option>
+              </select>
+            </div>
+            <div class="form-group" id="sim-name-group">
+              <label for="sim-name">Attendee Name</label>
+              <input type="text" id="sim-name" placeholder="Rahul" value="Rahul">
+            </div>
+            <div class="form-group" id="sim-team-group">
+              <label for="sim-team">Attendee Team / Company</label>
+              <input type="text" id="sim-team" placeholder="Team Codex" value="Team Codex">
+            </div>
+            <button type="submit" class="btn btn-secondary">Inject Test Scan</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Column: Stats and Activity Log -->
+      <section class="admin-right-col">
+        <!-- Stats Summary Counters -->
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-number" id="stat-total">0</span>
+            <span class="stat-desc">Total Attempts</span>
+          </div>
+          <div class="stat-box success">
+            <span class="stat-number" id="stat-success">0</span>
+            <span class="stat-desc">Successful Entry</span>
+          </div>
+          <div class="stat-box failed">
+            <span class="stat-number" id="stat-failed">0</span>
+            <span class="stat-desc">Rejected Scans</span>
+          </div>
+        </div>
+
+        <!-- Log List -->
+        <div class="admin-card log-card">
+          <div class="card-header log-header">
+            <div>
+              <h3>Real-time Scan Log</h3>
+              <p>Chronological feed of all ticket scans. Latest at top.</p>
+            </div>
+            <button id="reset-cache-btn" class="btn btn-small btn-secondary" style="margin-right: 0.5rem;">Reset Welcomed Cache</button>
+            <button id="clear-logs-btn" class="btn btn-small" style="display: none;">Clear Logs</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Barcode Secret</th>
+                  <th>Status</th>
+                  <th>Attendee Name</th>
+                  <th>Team / Company</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="log-table-body">
+                <tr>
+                  <td colspan="6" class="table-empty">No scan logs recorded yet. Scan a ticket to start!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">Settings Saved Successfully!</div>
+</body>
+</html>
